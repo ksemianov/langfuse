@@ -77,6 +77,7 @@ const nextConfig = {
   },
   experimental: {
     browserDebugInfoInTerminal: true, // Logs browser logs to terminal
+    serverMinification: false, // Work around build-time parser errors in server minification
     // TODO: enable with new next version! 15.6
     // see: https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackPersistentCaching
     // turbopackPersistentCaching: true,

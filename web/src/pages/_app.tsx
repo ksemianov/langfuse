@@ -18,7 +18,6 @@ import { useRouter } from "next/router";
 
 import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
-import prexit from "prexit";
 
 // Custom polyfills not yet available in `next-core`:
 // https://github.com/vercel/next.js/issues/58242
@@ -234,6 +233,7 @@ if (
   process.env.NEXT_MANUAL_SIG_HANDLE
 ) {
   const { shutdown } = await import("@/src/utils/shutdown");
+  const { default: prexit } = await import("prexit");
   prexit(async (signal) => {
     console.log("Signal: ", signal);
     return await shutdown(signal);
